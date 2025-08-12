@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Universo, Angeles</title>
+    <!-- Carga de Tailwind CSS CDN para estilos responsivos y modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define la fuente Inter para todo el cuerpo del documento */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Previene el desplazamiento horizontal */
+            cursor: default; /* Cursor predeterminado */
+        }
+        /* Aplica un degradado de fondo que evoca un cielo nocturno estrellado */
+        .celestial-gradient {
+            background: linear-gradient(to bottom, #0F0F2D, #2B1D54, #4A2B7A); /* Colores oscuros a violetas */
+        }
+        /* Estilo para la luna central, dándole un resplandor etéreo */
+        .moon-glow {
+            width: 280px; /* Ancho de la luna */
+            height: 280px; /* Alto de la luna */
+            background: radial-gradient(circle at 70% 30%, #fef9e7, #e0b48a); /* Gradiente para efecto de luz lunar */
+            border-radius: 50%; /* Forma perfectamente circular */
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.7), 0 0 150px rgba(255, 255, 255, 0.4); /* Resplandor intenso */
+            animation: moon-pulse 5s infinite ease-in-out alternate; /* Animación de pulsación */
+            z-index: 0; /* Asegura que esté detrás del contenido principal */
+            opacity: 0.8; /* Transparencia para un efecto más sutil */
+        }
+
+        /* Animación de pulsación para la luna, creando un efecto de "respiración" */
+        @keyframes moon-pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
+        }
+
+        /* Contenedor de estrellas para crear un efecto de cielo dinámico */
+        .stars-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none; /* Las estrellas no interactúan con el ratón */
+            z-index: 0; /* Asegura que estén en el fondo */
+        }
+
+        /* Estilo base para cada estrella individual */
+        .star {
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0; /* Inicialmente invisibles */
+            animation: twinkle 6s infinite ease-in-out; /* Animación de parpadeo */
+        }
+
+        /* Animación de parpadeo de las estrellas, cambiando su opacidad y tamaño */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.6); }
+            50% { opacity: 0.9; transform: scale(1.1); }
+        }
+
+        /* Posiciones y tamaños aleatorios para las estrellas con diferentes retrasos de animación */
+        .star:nth-child(1) { width: 4px; height: 4px; top: 15%; left: 10%; animation-delay: 0s; }
+        .star:nth-child(2) { width: 3px; height: 3px; top: 5%; left: 40%; animation-delay: 1s; }
+        .star:nth-child(3) { width: 5px; height: 5px; top: 25%; left: 80%; animation-delay: 2s; }
+        .star:nth-child(4) { width: 2px; height: 2px; top: 35%; left: 25%; animation-delay: 0.5s; }
+        .star:nth-child(5) { width: 4px; height: 4px; top: 45%; left: 60%; animation-delay: 1.5s; }
+        .star:nth-child(6) { width: 3px; height: 3px; top: 55%; left: 5%; animation-delay: 2.5s; }
+        .star:nth-child(7) { width: 5px; height: 5px; top: 65%; left: 70%; animation-delay: 0.8s; }
+        .star:nth-child(8) { width: 2px; height: 2px; top: 75%; left: 30%; animation-delay: 1.8s; }
+        .star:nth-child(9) { width: 4px; height: 4px; top: 85%; left: 90%; animation-delay: 2.8s; }
+        .star:nth-child(10) { width: 3px; height: 3px; top: 95%; left: 50%; animation-delay: 0.2s; }
+        .star:nth-child(11) { width: 2px; height: 2px; top: 10%; left: 65%; animation-delay: 3.2s; }
+        .star:nth-child(12) { width: 4px; height: 4px; top: 20%; left: 5%; animation-delay: 4s; }
+        .star:nth-child(13) { width: 3px; height: 3px; top: 50%; left: 15%; animation-delay: 3.5s; }
+        .star:nth-child(14) { width: 5px; height: 5px; top: 80%; left: 40%; animation-delay: 4.5s; }
+        .star:nth-child(15) { width: 2px; height: 2px; top: 60%; left: 85%; animation-delay: 3s; }
+
+        /* Estilo para la tarjeta principal del contenido, con efecto de cristal esmerilado */
+        .message-card {
+            backdrop-filter: blur(15px); /* Efecto de desenfoque de fondo */
+            background-color: rgba(255, 255, 255, 0.08); /* Fondo semitransparente */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+            animation: fade-in 2s ease-out; /* Animación de aparición suave */
+        }
+
+        /* Animación de aparición para la tarjeta de mensaje */
+        @keyframes fade-in {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilo para los títulos de sección dentro de la tarjeta */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px; /* Espacio para el subrayado simulado */
+        }
+
+        /* Simula un subrayado brillante para los títulos de sección */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(to right, #a78bfa, #c4b5fd); /* Degradado púrpura */
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Estilo para un brillo de texto en elementos importantes */
+        .text-glow {
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="celestial-gradient min-h-screen flex items-center justify-center p-4 relative">
+
+    <!-- Contenedor para la luna, posicionado al fondo -->
+    <div class="moon-glow absolute inset-0 flex items-center justify-center mx-auto my-auto opacity-70"></div>
+
+    <!-- Fondo de estrellas animadas -->
+    <div class="stars-background">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <!-- Contenedor principal del contenido, centrado y con z-index alto -->
+    <div class="relative z-10 flex flex-col items-center justify-center w-full max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+
+        <!-- Tarjeta de mensaje principal con estilos de cristal esmerilado -->
+        <div class="message-card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 lg:p-12 text-center text-white max-w-3xl mx-auto transform transition-all duration-500 hover:scale-[1.01] border border-white border-opacity-30">
+
+            <!-- Sección de Encabezado: Título principal y nombres -->
+            <header class="mb-8">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 drop-shadow-lg leading-tight text-glow">
+                    La Constelación de Nuestro Amor
+                </h1>
+                <p class="text-2xl sm:text-3xl lg:text-4xl font-semibold italic text-purple-200">
+                    Angeles <span class="text-pink-300">&</span> Juan Diego
+                </p>
+                <p class="text-lg sm:text-xl lg:text-2xl mt-4 font-light">
+                    Celebrando <strong class="text-yellow-200">3 años y 2 meses</strong> de magia
+                </p>
+            </header>
+
+            <!-- Sección 1: El Amanecer de Nuestro Cuento -->
+            <section class="mb-10 p-4 rounded-xl">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 section-title text-glow">
+                    El Amanecer de Nuestro Cuento
+                </h2>
+                <p class="text-base sm:text-lg leading-relaxed mb-4">
+                    Hace <strong class="text-yellow-200">3 años y 2 meses</strong>, nuestras estrellas se alinearon en un destino que el Gran Castillo del Saber ya había preescrito. Fue allí, en ese lugar de sueños y aprendizajes, donde mi corazón, Juan Diego, se rindió ante la princesa de alma libre y sonrisa encantadora: tú, Angeles.
+                </p>
+                <p class="text-base sm:text-lg leading-relaxed">
+                    Cada día desde entonces ha sido un nuevo capítulo en esta historia épica, tejida con hilos de ternura, risas cómplices y un amor que desafía el tiempo y el espacio.
+                </p>
+            </section>
+
+            <!-- Sección 2: Mi Universo en Ti, Angeles -->
+            <section class="mb-10 p-4 rounded-xl">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 section-title text-glow">
+                    Mi Universo en Ti, Angeles
+                </h2>
+                <p class="text-base sm:text-lg leading-relaxed mb-4">
+                    Eres mi Estrella Guía, la que ilumina mis noches más oscuras. Tu melena roja, tan vibrante como el fuego del atardecer, tu sabiduría que brilla como un cometa, y esa dulzura torpe que tanto amo, encendieron una chispa que hoy es un fuego ardiente.
+                </p>
+                <p class="text-base sm:text-lg leading-relaxed">
+                    Cada gesto tuyo, cada palabra, es un hechizo que me envuelve, recordándome que el amor verdadero no se rinde, sino que arde con más fuerza ante cualquier tormenta. Eres mi musa, mi confidente, mi todo.
+                </p>
+            </section>
+
+            <!-- Sección 3: El Juramento del Príncipe Juan Diego -->
+            <section class="mb-10 p-4 rounded-xl">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 section-title text-glow">
+                    El Juramento del Príncipe Juan Diego
+                </h2>
+                <p class="text-base sm:text-lg leading-relaxed mb-4">
+                    Mi amada Toshi, como te llamo con tanto cariño, eres mi roca, mi faro en la inmensidad. Desde aquel 12 de junio del año 2022, cuando te ofrecí mi corazón y lo aceptaste sin dudar, prometí ser tu protector, tu compañero en todas las guerras y danzas.
+                </p>
+                <p class="text-base sm:text-lg leading-relaxed">
+                    A tu lado, he aprendido a sortear tempestades, a reír después de la batalla y a construir nuestro propio castillo, piedra a piedra, con paciencia y sueños compartidos. Cada acto mío está guiado por el amor eterno que te tengo.
+                </p>
+            </section>
+
+            <!-- Sección 4: Un Mes Más de Infinito: 12 de Agosto -->
+            <section class="mb-10 p-4 rounded-xl">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 section-title text-glow">
+                    Un Mes Más de Infinito: Hoy, <span class="text-purple-300">12 de Agosto</span>
+                </h2>
+                <p class="text-base sm:text-lg leading-relaxed mb-4">
+                    Hoy, 12 de agosto, celebramos no solo un mes más, sino la continuación de un viaje que es puro crecimiento, magia y amor. Cada luna que presenciamos juntos es una confirmación de que estamos destinados a caminar de la mano, con un amor tan profundo como el mar que tanto amamos.
+                </p>
+                <p class="text-base sm:text-lg leading-relaxed">
+                    Gracias por hacer de cada día una aventura, y por ser la mejor compañera en este cuento de hadas que es nuestra realidad.
+                </p>
+            </section>
+
+            <!-- Sección de Conclusión: Un Futuro Estelar -->
+            <footer class="p-4 rounded-xl">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4 section-title text-glow">
+                    Un Futuro Estelar Juntos
+                </h2>
+                <p class="text-base sm:text-lg leading-relaxed mb-4">
+                    Aunque Aster y Rigel, nuestras estrellitas, descansen por ahora entre las nubes, los esperamos con el corazón lleno de ternura, sabiendo que algún día volverán a iluminar nuestras noches.
+                </p>
+                <p class="text-xl sm:text-2xl lg:text-3xl font-semibold italic text-pink-300 text-glow">
+                    Porque en este reino de amor verdadero, la magia no se apaga... solo se transforma, y siempre, siempre encuentra el camino de regreso a casa.
+                </p>
+                <p class="text-xl sm:text-2xl lg:text-3xl font-semibold mt-6 text-glow">
+                    Y viviremos... creciendo y amándonos, por siempre jamás.
+                </p>
+            </footer>
+        </div>
+
+        <!-- Mensaje al pie de la página -->
+        <p class="text-white text-opacity-60 text-sm mt-8">
+            Con todo mi amor, tu Príncipe Eterno.
+        </p>
+
+    </div>
+
+</body>
+</html>
